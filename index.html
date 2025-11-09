@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitCloud - 基于GitHub的网盘服务</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="quark-header">
+        <div class="container">
+            <h1><i class="fas fa-hdd"></i> GitCloud</h1>
+            <p>基于GitHub的免费网盘服务</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="upload-section">
+            <div class="upload-box quark-box">
+                <div id="drop-area" class="quark-drop-area">
+                    <i class="fas fa-cloud-upload-alt fa-4x"></i>
+                    <p>拖放文件到此处或点击上传</p>
+                    <input type="file" id="file-input" multiple>
+                    <button id="upload-button" class="quark-btn">选择文件</button>
+                </div>
+
+                <div class="options-panel quark-options-panel">
+                    <div class="option-group row-group">
+                        <label>存储方式：</label>
+                        <select id="storage-type" class="quark-select">
+                            <option value="repository">上传到仓库</option>
+                            <option value="release">发表版本</option>
+                        </select>
+                    </div>
+
+                    <!-- 压缩选项 -->
+                    <div class="option-group">
+                        <h3>压缩选项</h3>
+                        <div class="option-item">
+                            <label for="compression-type">压缩格式:</label>
+                            <select id="compression-type" class="quark-select">
+                                <option value="zip">ZIP压缩</option>
+                                <option value="tar-gz">TAR.GZ压缩</option>
+                                <option value="tar-bz2">TAR.BZ2压缩</option>
+                                <option value="7z">7z (高性能)</option>
+                            </select>
+                        </div>
+                        <div class="option-item">
+                            <label>
+                                <input type="checkbox" id="secondary-compression"> 启用二次压缩
+                            </label>
+                        </div>
+                        <div class="option-item" id="secondaryCompressionType" style="display: none;">
+                            <label for="secondary-compression-method">二次压缩方式:</label>
+                            <select id="secondary-compression-method" class="quark-select">
+                                <option value="high">高压缩率 (较慢)</option>
+                                <option value="balanced">平衡 (推荐)</option>
+                                <option value="fast">快速 (较低压缩率)</option>
+                            </select>
+                        </div>
+                        <div class="option-item compression-info">
+                            <p class="info-text">提示: 二次压缩会增加文件处理时间，但可以获得更好的压缩效果。</p>
+                        </div>
+                    </div>
+
+                    <div class="option-group row-group">
+                        <label>密码保护：</label>
+                        <input type="checkbox" id="password-protect">
+                        <input type="password" id="share-password" placeholder="设置访问密码" disabled class="quark-input">
+                    </div>
+                </div>
+
+                <button id="start-upload" class="quark-btn primary-btn">开始上传</button>
+            </div>
+        </section>
+
+        <section id="file-list" class="quark-section">
+            <h2 class="quark-section-title">已上传文件</h2>
+            <div id="uploaded-files" class="quark-file-list"></div>
+        </section>
+
+        <section id="share-section" class="quark-section">
+            <h2 class="quark-section-title">分享管理</h2>
+            <div id="shared-links" class="quark-link-list"></div>
+        </section>
+    </main>
+
+    <footer class="quark-footer">
+        <div class="container">
+            <p>&copy; 2023 GitCloud. 基于GitHub构建。</p>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">分享链接</h3>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
